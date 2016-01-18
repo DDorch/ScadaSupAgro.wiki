@@ -46,7 +46,30 @@ Pour installer git : `apt-get install git`
 
 ## Installer et configurer le serveur SCADA
 
+### Cloner le dépôt GIT
+
 Se placer dans le dossier de son choix (j'ai choisi `/root`), et cloner le code source du dépôt GitHub dans un sous dossier (ici j'ai choisi `scada`): `git clone https://github.com/DDorch/Scada_DDorch.git scada`
+
+### Configuration du serveur
+
+Editer le fichier `TES_Server.ini` : 
+
+* Remplacer l'adresse IP renseignée dans la ligne commençant par `host=` par l'adresse IP du PC (lancer `ifconfig` pour identifier celle-ci si nécessaire)
+* Modifier le paramètre `port` si on veut utiliser un port différent du port proposé par défaut (5011)
+* Modifier le paramètre `test` : si `test=1` aucune communication n'est tenté avec le périphérique MODBUS et des valeurs bidons sont renvoyées par le serveur, si la ligne est absente ou si `test=0` le serveur communique avec le
+périphérique MODBUS.
+
+### Création d'un script d'exécution
+
+Pour que le système accepte que le serveur écoute le port défini dans le fichier de configuration (port 5011 par défaut), il faut utiliser l'utilitaire `netcat`. Pour installer netcat : `apt-get install netcat`
+
+Ensuite, le script de lancement du serveur contiendra les lignes suivantes : 
+
+	nc -l 5011 &
+	cd /root/scada/server
+	python3 TES_Server.py >> /var/log/scada.log 2>&1 &
+
+Explications : La commande nc lance netcat qui ouvre le port 5011. Le port est ouvert tant que netcat est exécuté d'où l'esperluette pour que nc s'exécute indépendamment du script en cours. Le script python est exécuté avec python3 et les sorties (standard et erreur) sont redirigées vers un fichier de log.
 
 ### Exécution du script au démarrage du système
 
@@ -54,7 +77,7 @@ Pour que le serveur démarre automatiquement au démarrage de l'OS, il faut ajou
 `/root/scada/server/start_debian_server &`
 
 
-## Gestion des journaux d'exécution
+### Gestion des journaux d'exécution
 
 Les messages générés par le serveur sont envoyés dans un fichier de log : `/var/log/scada.log`
 
