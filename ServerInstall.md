@@ -48,3 +48,26 @@ Pour installer git : `apt-get install git`
 
 Se placer dans le dossier de son choix (j'ai choisi `/root`), et cloner le code source du dépôt GitHub dans un sous dossier (ici j'ai choisi `scada`): `git clone https://github.com/DDorch/Scada_DDorch.git scada`
 
+### Exécution du script au démarrage du système
+
+Pour que le serveur démarre automatiquement au démarrage de l'OS, il faut ajouter l'appel à notre script dans le fichier `/etc/rc.local` de préférence suivi d'une esperluette pour ne pas bloquer l'exécution de rc.local : 
+`/root/scada/server/start_debian_server &`
+
+
+## Gestion des journaux d'exécution
+
+Les messages générés par le serveur sont envoyés dans un fichier de log : `/var/log/scada.log`
+
+Nous utiliserons logrotate pour gérer la taille et l'archivage du journal d'exécution. Pour ajouter le journal à ceux gérés par logrotate, il suffit de créer un fichier `scada` dans le dossier `/etc/logrotate.d/` avec le contenu suivant : 
+
+	/var/log/scada.log {
+		size 1M
+		rotate 10
+		compress
+		delaycompress
+		missingok
+		notifempty
+		create 644 root root
+	}
+
+Pour le détail des commandes, on pourra se référer à https://doc.ubuntu-fr.org/logrotate
