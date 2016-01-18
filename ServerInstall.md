@@ -10,11 +10,12 @@ Le serveur est un PC embarqué avec les caractéristiques suivantes:
 * Power Supply AC-DC 24W or DC 12-24V terminal block
 * Dimensions 123.0mm x 120.0mm x 44mm
 * Keyboard/Mouse connector
+
 Le modèle utilisé est disponible chez ce fournisseur : http://www.visionsystems.de/produkte/emrunner-5202-din-rail.html
 
 ## Installation des logiciels
 
-Le système d'exploitation choisi est Debian Jessy 32 bits. L'image du système d'exploitation est disponible à l'adresse suivante : http://cdimage.debian.org/debian-cd/8.2.0/i386/iso-cd/debian-8.2.0-i386-netinst.iso 
+Le système d'exploitation choisi est Debian Jessy 32 bits car contrairement à Ubuntu, cette distribution gère encore nativement les processeurs NON-PAE comme les AMD GEODE. L'image du système d'exploitation est disponible à l'adresse suivante : http://cdimage.debian.org/debian-cd/8.2.0/i386/iso-cd/debian-8.2.0-i386-netinst.iso 
 A partir de ce fichier, il faut créer une clé USB bootable avec un logiciel comme : 
 * Sous Windows, LinuxLive USB Creator : http://www.linuxliveusb.com/fr/home 
 * Sous Ubuntu, le créateur de disque de démarrage : https://doc.ubuntu-fr.org/usb-creator
