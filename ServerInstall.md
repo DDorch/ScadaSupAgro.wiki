@@ -65,6 +65,7 @@ Pour que le système accepte que le serveur écoute le port défini dans le fich
 
 Ensuite, le script de lancement du serveur contiendra les lignes suivantes : 
 
+	#!/bin/sh
 	nc -l 5011 &
 	cd /root/scada/server
 	python3 TES_Server.py >> /var/log/scada.log 2>&1 &
@@ -85,6 +86,7 @@ Nous utiliserons logrotate pour gérer la taille et l'archivage du journal d'ex�
 
 	/var/log/scada.log {
 		size 1M
+		monthly
 		rotate 10
 		compress
 		delaycompress
