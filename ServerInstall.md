@@ -55,7 +55,7 @@ Se placer dans le dossier de son choix (j'ai choisi `/root`), et cloner le code 
 Editer le fichier `TES_Server.ini` : 
 
 * Renseigner le paramètre `serial_port` pour le port série utilisé (`/dev/ttyS0` pour le COM1, `/dev/ttyS1` pour le COM2)
-* Remplacer l'adresse IP renseignée dans la ligne commençant par `host=` par l'adresse IP du PC (lancer `ifconfig` pour identifier celle-ci si nécessaire)
+* Remplacer l'adresse IP renseignée dans la ligne commençant par `host=` par l'adresse `0.0.0.0` pour écouter sur tous les périphériques réseau ou par IP d'une carte réseau spécifique (lancer `ifconfig` pour identifier celle-ci si nécessaire)
 * Modifier le paramètre `port` si on veut utiliser un port différent du port proposé par défaut (5011)
 * Modifier le paramètre `test` : si `test=1` aucune communication n'est tenté avec le périphérique MODBUS et des valeurs bidons sont renvoyées par le serveur, si la ligne est absente ou si `test=0` le serveur communique avec le
 périphérique MODBUS.
