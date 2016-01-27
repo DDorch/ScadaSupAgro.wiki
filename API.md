@@ -39,4 +39,9 @@ Par exemple, l'envoi de `GET 3,4,5,6` permettra d'interroger les entrées analog
 ### Exemple en Scilab
 
     SOCKET_query(1,"GET 3,4,5,6")
-    sResp = SOCKET_read(1)
+    sResp = []
+    while sResp==[]
+        sResp = SOCKET_read(cfg.socket.number)
+    end
+
+L'appel à `SOCKET_read` s'il est effectué trop tôt, ne renvoie aucune valeur. C'est pourquoi il y a une boucle `while` pour s'assurer que les valeurs ont bien été transmises.
