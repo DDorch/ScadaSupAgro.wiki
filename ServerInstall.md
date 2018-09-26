@@ -97,3 +97,6 @@ Nous utiliserons logrotate pour gérer la taille et l'archivage du journal d'ex�
 	}
 
 Pour le détail des commandes, on pourra se référer à https://doc.ubuntu-fr.org/logrotate
+
+Logrotate est exécuté par défaut une fois par jour. La taille des logs pouvant évoluer très vite, une exécution toutes les heures peut paraître nécessaire. Cela est réalisable avec la commande suivante : 
+    sudo ln -s /etc/cron.daily/logrotate /etc/cron.hourly/logrotate
